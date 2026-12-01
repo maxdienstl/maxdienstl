@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max Dienstl — Applied Economics &amp; Management, Cornell University</title>
+<meta name="description" content="Max Dienstl — Cornell Dyson AEM (Finance) and Biometry &amp; Statistics student. Pursuing finance and consulting opportunities.">
+<meta property="og:title" content="Max Dienstl">
+<meta property="og:description" content="Cornell Dyson AEM (Finance) · Biometry &amp; Statistics. Finance &amp; consulting.">
+<meta property="og:image" content="profile.jpg">
+<meta name="theme-color" content="#094067">
+<style>
+  :root{
+    --navy:#094067;
+    --white:#fffffe;
+    --blue:#3da9fc;
+    --steel:#90b4ce;
+    --red:#ef4565;
+    --text:#5f6c7b;
+    --tint:#d8eefe;
+    --soft:#f3f8fc;
+    --line:#e2ecf4;
+    --radius:16px;
+    --nav-h:64px;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--white);color:var(--text);line-height:1.65;font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  h1,h2,h3{color:var(--navy);line-height:1.15;letter-spacing:-.02em}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:var(--white);padding:8px 14px;border-radius:8px;z-index:200}
+  .skip:focus{left:12px}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:100;height:var(--nav-h);
+    background:rgba(255,255,254,.88);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid transparent;transition:border-color .2s, box-shadow .2s;
+  }
+  .nav.scrolled{border-color:var(--line);box-shadow:0 6px 20px -16px rgba(9,64,103,.5)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:100%}
+  .brand{font-weight:800;color:var(--navy);text-decoration:none;font-size:1.05rem;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .brand .mono{width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:.82rem;letter-spacing:.02em}
+  .brand .mono b{color:var(--blue)}
+  .links{display:flex;gap:4px;list-style:none}
+  .links a{display:block;text-decoration:none;color:var(--navy);font-weight:600;font-size:.94rem;padding:8px 12px;border-radius:999px;transition:background .15s,color .15s}
+  .links a:hover{background:var(--tint)}
+  .links a.active{background:var(--navy);color:var(--white)}
+  .menu-btn{display:none;background:none;border:0;width:44px;height:44px;border-radius:12px;cursor:pointer;color:var(--navy)}
+  .menu-btn span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;border-radius:2px;transition:transform .2s,opacity .2s}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  @media (max-width:760px){
+    .menu-btn{display:block}
+    .links{
+      position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:2px;
+      background:var(--white);border-bottom:1px solid var(--line);padding:10px 16px 16px;
+      box-shadow:0 18px 30px -20px rgba(9,64,103,.45);
+      transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+    }
+    .links.open{opacity:1;transform:none;pointer-events:auto}
+    .links a{padding:13px 14px;font-size:1rem;border-radius:12px}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;padding:72px 0 56px}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(600px 340px at 88% 10%, rgba(61,169,252,.16), transparent 70%),
+      radial-gradient(500px 300px at 0% 100%, rgba(144,180,206,.20), transparent 70%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--tint);padding:7px 14px;border-radius:999px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(239,69,101,.18)}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:850;margin:18px 0 12px;letter-spacing:-.035em}
+  .hero h1 .accent{color:var(--blue)}
+  .title{font-size:clamp(1.08rem,2.4vw,1.3rem);color:var(--navy);font-weight:600;margin-bottom:8px}
+  .subtitle{font-size:1.02rem;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.98rem;padding:13px 22px;border-radius:12px;border:2px solid var(--navy);transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+  .btn svg{width:18px;height:18px}
+  .btn.primary{background:var(--navy);color:var(--white)}
+  .btn.primary:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(61,169,252,.8)}
+  .btn.ghost{color:var(--navy);background:transparent}
+  .btn.ghost:hover{background:var(--navy);color:var(--white);transform:translateY(-2px)}
+
+  .photo-wrap{position:relative;justify-self:center;width:min(340px,78vw);aspect-ratio:1}
+  .photo-wrap::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dashed var(--steel);animation:spin 40s linear infinite}
+  .photo-wrap::after{content:"";position:absolute;width:26%;aspect-ratio:1;right:-2%;bottom:6%;border-radius:50%;background:var(--red);opacity:.9;z-index:-1}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .photo{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 30%;background:var(--soft);border:6px solid var(--white);box-shadow:0 30px 60px -30px rgba(9,64,103,.55), 0 0 0 1px var(--line)}
+  .photo-ph{display:none;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,var(--navy),#0d5a90);color:var(--white);align-items:center;justify-content:center;font-size:clamp(3rem,10vw,5rem);font-weight:800;letter-spacing:-.03em;border:6px solid var(--white);box-shadow:0 30px 60px -30px rgba(9,64,103,.55)}
+  .photo-ph b{color:var(--blue)}
+  .photo-wrap.noimg .photo{display:none}
+  .photo-wrap.noimg .photo-ph{display:flex}
+  .badge{position:absolute;left:-6%;top:12%;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px -18px rgba(9,64,103,.6);font-size:.82rem;line-height:1.3;color:var(--navy);font-weight:700}
+  .badge small{display:block;color:var(--text);font-weight:500}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;position:relative;overflow:hidden}
+  .stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+  .stat:nth-child(2)::before{background:var(--red)}
+  .stat:nth-child(3)::before{background:var(--steel)}
+  .stat:nth-child(4)::before{background:var(--navy)}
+  .stat strong{display:block;font-size:1.7rem;color:var(--navy);letter-spacing:-.03em;line-height:1.1}
+  .stat span{font-size:.86rem;line-height:1.4;display:block;margin-top:4px}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:84px 0}
+  section.alt{background:var(--soft)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:34px}
+  .sec-num{font-size:.85rem;font-weight:800;color:var(--red);letter-spacing:.08em}
+  .sec-head h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800}
+  .sec-head .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--steel),transparent);align-self:center;opacity:.6}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+  .about p{font-size:1.12rem;color:#3e4c5b}
+  .about p + p{margin-top:14px}
+  .about strong{color:var(--navy)}
+  .focus{background:var(--navy);color:var(--white);border-radius:var(--radius);padding:26px}
+  .focus h3{color:var(--white);font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+  .focus ul{list-style:none;display:grid;gap:12px}
+  .focus li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}
+  .focus li::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:3px;background:var(--blue)}
+  .focus li:nth-child(2)::before{background:var(--red)}
+  .focus li:nth-child(3)::before{background:var(--steel)}
+
+  /* experience timeline */
+  .timeline{position:relative;display:grid;gap:18px}
+  .timeline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--blue),var(--steel))}
+  .job{position:relative;padding-left:44px}
+  .job::before{content:"";position:absolute;left:4px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--white);border:4px solid var(--blue)}
+  .job.feature::before{border-color:var(--red)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -28px rgba(9,64,103,.55);border-color:var(--steel)}
+  .job-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+  .job h3{font-size:1.18rem}
+  .role{color:var(--blue);font-weight:700;font-size:.98rem}
+  .meta{font-size:.86rem;font-weight:600;color:var(--navy);background:var(--tint);padding:4px 11px;border-radius:999px;white-space:nowrap}
+  .place{font-size:.88rem;color:var(--text);margin-top:2px}
+  .job ul{margin-top:12px;padding-left:18px;display:grid;gap:6px}
+  .job li::marker{color:var(--red)}
+  .tag-feature{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--white);background:var(--red);padding:3px 9px;border-radius:6px;margin-bottom:8px}
+  .group-label{font-size:.82rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin:28px 0 14px 44px}
+  .group-label:first-child{margin-top:0}
+
+  /* education */
+  .edu-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+  .edu-main{grid-row:span 2;border-top:5px solid var(--red)}
+  .edu h3{font-size:1.2rem}
+  .edu .deg{color:var(--blue);font-weight:700;margin:4px 0 10px}
+  .edu ul{padding-left:18px;display:grid;gap:6px;margin-top:10px}
+  .edu li::marker{color:var(--blue)}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{font-size:.82rem;font-weight:700;color:var(--navy);border:1.5px solid var(--steel);padding:4px 11px;border-radius:999px}
+  .score{display:flex;align-items:baseline;gap:6px;margin:6px 0 2px}
+  .score strong{font-size:2rem;color:var(--navy);letter-spacing:-.03em}
+
+  /* skills */
+  .skill-groups{display:grid;gap:26px}
+  .skill-groups h3{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+  .tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .tag{background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;color:var(--navy);font-size:.95rem;display:flex;flex-direction:column;gap:2px;transition:border-color .15s,transform .15s}
+  .tag:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .tag small{font-weight:600;color:var(--text);font-size:.78rem}
+  .tag.lang{border-left:4px solid var(--blue)}
+  .tag.tool{border-left:4px solid var(--red)}
+  .tag.int{border-left:4px solid var(--steel)}
+  .tag.placeholder{border:1.5px dashed var(--steel);color:var(--steel);background:transparent}
+
+  /* contact */
+  .contact{background:var(--navy);color:var(--white);border-radius:24px;padding:48px;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-90px;top:-120px;background:radial-gradient(circle,rgba(61,169,252,.45),transparent 70%)}
+  .contact::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:60px;bottom:-50px;background:var(--red);opacity:.85}
+  .contact h2{color:var(--white);font-size:clamp(1.8rem,4.5vw,2.6rem);max-width:16em;position:relative}
+  .contact p{color:var(--tint);margin:12px 0 28px;max-width:34em;position:relative}
+  .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative;z-index:1;max-width:680px}
+  .c-link{display:flex;align-items:center;gap:14px;text-decoration:none;background:rgba(255,255,254,.08);border:1px solid rgba(144,180,206,.4);border-radius:14px;padding:16px 18px;transition:background .15s,transform .15s}
+  .c-link:hover{background:rgba(255,255,254,.16);transform:translateY(-2px)}
+  .c-icon{flex:none;width:44px;height:44px;border-radius:12px;background:var(--blue);display:grid;place-items:center}
+  .c-icon svg{width:22px;height:22px;fill:var(--white)}
+  .c-link:nth-child(2) .c-icon{background:var(--white)}
+  .c-link:nth-child(2) .c-icon svg{fill:var(--navy)}
+  .c-link small{display:block;color:var(--steel);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .c-link span{color:var(--white);font-weight:700;word-break:break-all}
+
+  footer{padding:30px 0 40px;text-align:center;font-size:.86rem}
+  footer a{color:var(--navy);font-weight:700}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  .no-js .reveal{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-grid > .photo-wrap{order:-1;width:min(240px,62vw)}
+    .hero-text{text-align:center}
+    .subtitle{margin:0 auto}
+    .cta{justify-content:center}
+    .badge{left:auto;right:-14%;top:auto;bottom:-4%}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .about,.edu-grid{grid-template-columns:1fr}
+    .edu-main{grid-row:auto}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .hero{padding:40px 0 40px}
+    section{padding:60px 0}
+    .stats{gap:10px;margin-top:40px}
+    .stat{padding:14px}
+    .stat strong{font-size:1.4rem}
+    .card{padding:18px}
+    .job{padding-left:34px}
+    .timeline::before{left:7px}
+    .job::before{left:0;width:14px;height:14px;border-width:3px}
+    .group-label{margin-left:34px}
+    .contact{padding:32px 22px;border-radius:20px}
+    .contact-links{grid-template-columns:1fr}
+    .tags{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .btn{flex:1 1 auto;justify-content:center}
+    .meta{white-space:normal}
+  }
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="wrap">
+    <a href="#home" class="brand" aria-label="Max Dienstl, back to top">
+      <span class="mono">M<b>D</b></span> Max Dienstl
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" aria-label="Introduction">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow"><span class="dot"></span> Cornell University · Class of 2030</span>
+        <h1>Max <span class="accent">Dienstl</span></h1>
+        <p class="title">Applied Economics &amp; Management (Finance) · Biometry &amp; Statistics</p>
+        <p class="subtitle">Dyson School student building toward a career in finance and consulting — with startup capital-raising experience and a record of leading teams.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+            Get in touch
+          </a>
+          <a class="btn ghost" href="#experience">View experience</a>
+        </div>
+      </div>
+
+      <div class="photo-wrap" id="photoWrap">
+        <img class="photo" src="profile.jpg" alt="Portrait of Max Dienstl" width="862" height="858"
+             onerror="this.parentNode.classList.add('noimg')">
+        <div class="photo-ph" aria-hidden="true">M<b>D</b></div>
+        <div class="badge">Cornell Dyson<small>Ithaca, NY</small></div>
+      </div>
+    </div>
+
+    <div class="stats" role="list">
+      <div class="stat reveal" role="listitem"><strong>€25M</strong><span>Capital raise supported at Raion — closed</span></div>
+      <div class="stat reveal" role="listitem"><strong>42/45</strong><span>IB Diploma, three 7s at Higher Level</span></div>
+      <div class="stat reveal" role="listitem"><strong>20+</strong><span>Students tutored to final IB Econ grades of 6–7</span></div>
+      <div class="stat reveal" role="listitem"><strong>4</strong><span>Languages: English, Czech, Slovak, German</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="alt" id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>About</h2><span class="rule"></span></div>
+    <div class="about">
+      <div class="reveal">
+        <p>I'm a first-year at Cornell's <strong>Dyson School of Applied Economics and Management</strong>, pursuing a Finance concentration alongside a second major in <strong>Biometry &amp; Statistics</strong>.</p>
+        <p>As a Strategic Analyst at Raion, I mapped capital requirements for a <strong>€25M raise that closed</strong> and connected Czech energy companies with data-center developers to repurpose coal power plants. I'm now focused on <strong>finance and consulting</strong> roles, and always open to conversations with founders and potential partners.</p>
+      </div>
+      <aside class="focus reveal" aria-label="Focus areas">
+        <h3>What I bring</h3>
+        <ul>
+          <li>Capital-requirements analysis and client sourcing for an energy &amp; data-center startup</li>
+          <li>Founded and led a business club connecting students with finance, MedTech and fashion leaders</li>
+          <li>Team captain on and off the field — varsity soccer, U19 club soccer, student council</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Experience</h2><span class="rule"></span></div>
+
+    <div class="timeline">
+      <p class="group-label">Professional</p>
+
+      <article class="job feature reveal">
+        <div class="card">
+          <span class="tag-feature">Featured</span>
+          <div class="job-top">
+            <div>
+              <h3>Raion</h3>
+              <div class="role">Strategic Analyst</div>
+              <div class="place">Gibraltar / Prague</div>
+            </div>
+            <span class="meta">Aug 2025 – Aug 2026</span>
+          </div>
+          <ul>
+            <li>Analyzed build costs and budgets for the company's pivot into 1 MW containerized modular data centers; mapped capital requirements for a €25M raise that successfully closed</li>
+            <li>Connected Czech energy companies with data center developers, including NVIDIA, to repurpose obsolete coal power plants</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="card">
+          <div class="job-top">
+            <div>
+              <h3>Pitch Boat</h3>
+              <div class="role">Event Planning Assistant</div>
+              <div class="place">Vltava River, CZ</div>
+            </div>
+            <span class="meta">Jun – Sep 2023</span>
+          </div>
+          <ul>
+            <li>Managed production and planning of multiple networking events hosted on ships featuring keynotes and panel discussions</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="card">
+          <div class="job-top">
+            <div>
+              <h3>Johann W. Vineyard</h3>
+              <div class="role">Event Management Assistant</div>
+              <div class="place">Třebívlice, CZ</div>
+            </div>
+            <span class="meta">Summer 2023</span>
+          </div>
+          <ul>
+            <li>Completed an intensive internship as event management assistant for a large social event with 2K+ guests</li>
+          </ul>
+        </div>
+      </article>
+
+      <p class="group-label">Leadership</p>
+
+      <article class="job reveal">
+        <div class="card">
+          <div class="job-top">
+            <div>
+              <h3>Business Club</h3>
+              <div class="role">Co-Founder &amp; President</div>
+              <div class="place">International School of Prague</div>
+            </div>
+            <span class="meta">Sep 2024 – Apr 2026</span>
+          </div>
+          <ul>
+            <li>Organized panel discussions with business leaders from finance, MedTech and fashion; hosted seminars with Q&amp;A circles</li>
+            <li>Coordinated student internships through local business leaders, including an immersive experience internship at Hyundai</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="card">
+          <div class="job-top">
+            <div>
+              <h3>Economics Club</h3>
+              <div class="role">President</div>
+              <div class="place">International School of Prague</div>
+            </div>
+            <span class="meta">Jun 2025 – Apr 2026</span>
+          </div>
+          <ul>
+            <li>Developed a club offering peer support and tutoring for 11th-grade students navigating IB Economics coursework</li>
+            <li>Helped 20+ students with a 4.3 average achieve all 6s and 7s as their final grade in IB Economics</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="card">
+          <div class="job-top">
+            <div>
+              <h3>Student Council</h3>
+              <div class="role">11th Grade Representative</div>
+              <div class="place">International School of Prague</div>
+            </div>
+            <span class="meta">Aug 2024 – Jun 2025</span>
+          </div>
+          <ul>
+            <li>Served as liaison for the eleventh-grade class; organized and conducted meetings with students, directors and faculty</li>
+            <li>Produced eight annual community events, managing a 2K budget for each event and delegating tasks</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="card">
+          <div class="job-top">
+            <div>
+              <h3>Senior Lounge</h3>
+              <div class="role">Project Lead</div>
+              <div class="place">International School of Prague</div>
+            </div>
+            <span class="meta">Aug 2024 – Sep 2025</span>
+          </div>
+          <ul>
+            <li>Coordinated an overhaul of the Senior Lounge by facilitating a peer focus group to develop a list of improvements, then presented the plan to the dean for approval</li>
+            <li>Sourced sustainable options for seating and refreshments and created a recharge zone</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section class="alt" id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Education</h2><span class="rule"></span></div>
+    <div class="edu-grid">
+      <article class="card edu edu-main reveal">
+        <div class="job-top">
+          <h3>Cornell University</h3>
+          <span class="meta">Expected May 2030</span>
+        </div>
+        <div class="place">Ithaca, NY</div>
+        <p class="deg">B.S. Applied Economics &amp; Management — Finance concentration<br>Second major: Biometry &amp; Statistics</p>
+        <p>Charles H. Dyson School of Applied Economics and Management.</p>
+        <div class="pill-row">
+          <span class="pill">Finance</span><span class="pill">Statistics</span><span class="pill">Economics</span>
+        </div>
+      </article>
+
+      <article class="card edu reveal">
+        <div class="job-top">
+          <h3>International School of Prague</h3>
+          <span class="meta">May 2026</span>
+        </div>
+        <div class="score"><strong>42/45</strong><span>IB Diploma</span></div>
+        <ul>
+          <li>HL Business Management (7), Economics (7), Math: Applications &amp; Interpretation (7)</li>
+          <li>Extended Essay: Boeing's Return to Insourcing</li>
+          <li>Top 25% worldwide, CEMC Waterloo Canadian Math Competition (grades 9–11); National Honor Society (Dec 2025)</li>
+        </ul>
+      </article>
+
+      <article class="card edu reveal">
+        <div class="job-top">
+          <h3>Harvard Summer Pre-College</h3>
+          <span class="meta">Summer 2024</span>
+        </div>
+        <div class="place">Cambridge, MA</div>
+        <ul>
+          <li>Personal Financial Health and Well Being — fundamentals of financial planning</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Skills</h2><span class="rule"></span></div>
+    <div class="skill-groups">
+      <div class="reveal">
+        <h3>Tools</h3>
+        <div class="tags">
+          <div class="tag tool">Excel</div>
+          <div class="tag tool">G-Suite</div>
+          <div class="tag tool">Claude Code</div>
+          <!-- PLACEHOLDERS: replace the three tags below with your own skills -->
+          <div class="tag placeholder">Skill placeholder</div>
+          <div class="tag placeholder">Skill placeholder</div>
+          <div class="tag placeholder">Skill placeholder</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3>Languages</h3>
+        <div class="tags">
+          <div class="tag lang">English<small>Fluent</small></div>
+          <div class="tag lang">Czech<small>Fluent</small></div>
+          <div class="tag lang">Slovak<small>Fluent</small></div>
+          <div class="tag lang">German<small>Proficient</small></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3>Interests</h3>
+        <div class="tags">
+          <div class="tag int">Stock &amp; Commodities Trading</div>
+          <div class="tag int">Prediction Markets</div>
+          <div class="tag int">Formula 1</div>
+          <div class="tag int">Sparta Prague</div>
+          <div class="tag int">Downhill Skiing</div>
+          <div class="tag int">Ice Hockey</div>
+          <div class="tag int">Poker</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <h2>Let's talk finance, consulting, or your next venture.</h2>
+      <p>I'm open to internship conversations with recruiters and hiring managers, and to connecting with founders and potential business partners.</p>
+      <div class="contact-links">
+        <a class="c-link" href="mailto:md2362@cornell.edu">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z"/></svg></span>
+          <div><small>Email</small><span>md2362@cornell.edu</span></div>
+        </a>
+        <a class="c-link" href="https://www.linkedin.com/in/maxdienstl" target="_blank" rel="noopener noreferrer">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></span>
+          <div><small>LinkedIn</small><span>linkedin.com/in/maxdienstl</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Max Dienstl · <a href="#home">Back to top ↑</a></div>
+</footer>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+
+  // Photo fallback (also covers images that failed before JS ran)
+  var img = document.querySelector('.photo');
+  if (img && img.complete && img.naturalWidth === 0) img.parentNode.classList.add('noimg');
+
+  // Mobile menu
+  var btn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('nav-links');
+  function closeMenu(){ menu.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Open menu'); }
+  btn.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+
+  // Nav shadow on scroll
+  var nav = document.querySelector('.nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Active section highlight
+  var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function setActive(){
+    var y = window.scrollY + window.innerHeight * 0.35, idx = -1;
+    sections.forEach(function(s,i){ if (s && s.offsetTop <= y) idx = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = sections.length - 1;
+    links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', setActive, {passive:true}); setActive();
+
+  // Reveal on scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
